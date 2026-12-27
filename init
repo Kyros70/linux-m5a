@@ -20,10 +20,6 @@ if [ -n "$part" ]; then
 			printf '[connection]\nwifi.powersave=2\nwifi.cloned-mac-address=permanent\n\n[device]\nwifi.scan-rand-mac-address=no\n' >/newroot/etc/NetworkManager/conf.d/90-m5a-wifi.conf
 		fi
 		[ -d /newroot/usr/share/alsa/ucm2 ] && cp -r /ucm/. /newroot/usr/share/alsa/ucm2/
-		for p in /sys/devices/system/cpu/cpufreq/policy*; do
-			echo 1612800 >$p/scaling_max_freq
-			echo 1612800 >$p/scaling_min_freq
-		done
 		mount --move /dev /newroot/dev
 		exec switch_root /newroot /sbin/init
 	fi
