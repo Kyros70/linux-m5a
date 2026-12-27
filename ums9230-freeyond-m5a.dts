@@ -279,3 +279,43 @@
 		ti,watchdog-timeout-ms = <0>;
 	};
 };
+
+&{/thermal-zones/cputop0-thermal} {
+	/delete-node/ cooling-maps;
+};
+
+&{/thermal-zones/ank0-thermal} {
+	/delete-node/ cooling-maps;
+};
+
+&{/thermal-zones/ank1-thermal} {
+	/delete-node/ cooling-maps;
+};
+
+&{/thermal-zones/ank2-thermal} {
+	/delete-node/ cooling-maps;
+};
+
+&{/thermal-zones/prometheus7-thermal} {
+	/delete-node/ cooling-maps;
+};
+
+&{/thermal-zones/cputop1-thermal} {
+	/delete-node/ cooling-maps;
+};
+
+&{/thermal-zones/ank3-thermal} {
+	/delete-node/ cooling-maps;
+};
+
+&{/thermal-zones/ank4-thermal} {
+	/delete-node/ cooling-maps;
+};
+
+&{/thermal-zones/ank5-thermal} {
+	/delete-node/ cooling-maps;
+};
+
+&{/thermal-zones/prometheus6-thermal} {
+	/delete-node/ cooling-maps;
+};
