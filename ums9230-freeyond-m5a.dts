@@ -148,7 +148,7 @@
 	touchscreen@0 {
 		compatible = "chipone_tddi";
 		reg = <0>;
-		spi-max-frequency = <6000000>;
+		spi-max-frequency = <4333333>;
 		interrupts-extended = <&ap_gpio 144 IRQ_TYPE_EDGE_FALLING>;
 		chipone,irq-gpio = <&ap_gpio 144 0>;
 		chipone,rst-gpio = <&ap_gpio 145 0>;
@@ -256,7 +256,7 @@
 
 &cpufreq {
 	sprd,soc-version = /bits/ 64 <0x36303654>;
-	status = "okay";
+	status = "disabled";
 };
 
 &sc2730_fgu {
