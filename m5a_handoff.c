@@ -80,6 +80,27 @@ static void __init m5a_set_mac(const void *lk, void *fdt)
 	fdt_setprop(fdt, dst, "m5a,mac", mac, sizeof(mac));
 }
 
+static void __init m5a_set_lcd_name(const void *lk, void *fdt)
+{
+	int src = fdt_path_offset(lk, "/chosen");
+	int dst = fdt_path_offset(fdt, "/chosen");
+	const char *args, *p;
+	char buf[96];
+	int len = 0;
+
+	if (src < 0 || dst < 0)
+		return;
+	args = fdt_getprop(lk, src, "bootargs", NULL);
+	p = args ? strstr(args, "lcd_name=") : NULL;
+	if (!p)
+		return;
+	while (p[len] && p[len] != ' ' && len < sizeof(buf) - 1)
+		len++;
+	memcpy(buf, p, len);
+	buf[len] = '\0';
+	fdt_setprop_string(fdt, dst, "bootargs", buf);
+}
+
 void __init m5a_handoff(void *lk, int capacity)
 {
 	void *fdt = m5a_work;
@@ -102,6 +123,7 @@ void __init m5a_handoff(void *lk, int capacity)
 
 	m5a_copy_reserved(lk, fdt);
 	m5a_set_mac(lk, fdt);
+	m5a_set_lcd_name(lk, fdt);
 
 	n = fdt_num_mem_rsv(lk);
 	for (i = 0; i < n; i++)

@@ -18,7 +18,7 @@
 
 #define CFG_CTS_MAX_I2C_XFER_SIZE           (48u)
 #define CFG_CTS_MAX_I2C_READ_SIZE           (2048u)
-#define CFG_CTS_MAX_SPI_XFER_SIZE           (8192u)
+#define CFG_CTS_MAX_SPI_XFER_SIZE           (1024u)
 
 #define CTS_FW_LOG_REDIRECT_SIGN            0x60
 #define CTS_FW_LOG_BUF_LEN                  128
