@@ -2814,8 +2814,6 @@ static void cts_esd_protection_work(struct work_struct *work)
 
 void cts_enable_esd_protection(struct chipone_ts_data *cts_data)
 {
-    return;
-
     if (cts_data->esd_workqueue && !cts_data->esd_enabled) {
         cts_info("ESD protection enable");
 
