@@ -5,7 +5,7 @@ permissions:
   contents: write
 jobs:
   build:
-    runs-on: ubuntu-24.04-arm
+    runs-on: namespace-profile-kyros
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -13,12 +13,17 @@ jobs:
           [ "$(id -u)" = 0 ] || S="sudo -E"
           export DEBIAN_FRONTEND=noninteractive
           $S apt-get update
-          $S apt-get install -y systemd-boot-efi build-essential git curl flex bison bc libssl-dev libelf-dev xxd xz-utils cpio
+          $S apt-get install -y build-essential git curl flex bison bc libssl-dev libelf-dev xxd xz-utils mkbootimg cpio
+          if [ "$(uname -m)" = aarch64 ]; then
+            $S apt-get install -y busybox-static
+          else
+            $S apt-get install -y gcc-aarch64-linux-gnu
+          fi
       - run: ./build-uefi.sh
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: uefi-linux-${{ github.run_number }}
           name: UEFI Linux M5A ${{ github.run_number }}
-          body: Copy to the phone and run install.sh as root from Android.
+          body: Run install.sh as root from Android.
           files: out/*
           fail_on_unmatched_files: true

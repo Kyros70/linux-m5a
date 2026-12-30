@@ -41,7 +41,11 @@ rm -rf $top/stage/mod
 cp arch/arm64/boot/Image arch/arm64/boot/dts/sprd/ums9230-freeyond-m5a.dtb $top/stage/esp/boot/
 cp $top/uefi/loader.conf $top/stage/esp/loader/
 cp $top/uefi/entries/m5a.conf $top/stage/esp/loader/entries/
-cp /usr/lib/systemd/boot/efi/systemd-bootaa64.efi $top/stage/esp/EFI/BOOT/BOOTAA64.EFI
+D=http://deb.debian.org/debian
+deb=$(curl -fsSL $D/dists/trixie/main/binary-arm64/Packages.xz | xz -dc | awk '/^Package: /{p=$2} /^Filename: /{if (p=="systemd-boot-efi") print $2}')
+curl -fsSL -o $top/sdboot.deb $D/$deb
+dpkg-deb --fsys-tarfile $top/sdboot.deb | tar -xO ./usr/lib/systemd/boot/efi/systemd-bootaa64.efi > $top/stage/esp/EFI/BOOT/BOOTAA64.EFI
+test -s $top/stage/esp/EFI/BOOT/BOOTAA64.EFI
 cp $top/uefi/install.sh $top/stage/
 tar -C $top/stage -czf $top/out/m5a-uefi-linux.tar.gz .
 ls -l $top/out
