@@ -1,15 +1,16 @@
 #!/bin/sh
 set -e
-BASE=4a5b97b821b846f9a25a99a4fdcb3040fd910965
+BASE=355b158d4462ab9c4a1b5b2f4718536185cfdd64
 top=$PWD
 if [ ! -d linux ]; then
 	git init -q linux
-	git -C linux fetch -q --depth 1 https://github.com/external-mirrors/ums9230-mainline-linux $BASE
+	git -C linux fetch -q --depth 1 https://github.com/Seuj09/ums9230-mainline-linux $BASE
 	git -C linux checkout -q FETCH_HEAD
 fi
 cd linux
 git checkout -q .
-for p in $top/patches/*.patch; do git apply "$p"; done
+git clean -qfd
+for p in $top/patches/seuj09/*.patch $top/patches/*.patch; do git apply "$p"; done
 cp $top/ums9230-freeyond-m5a.dts arch/arm64/boot/dts/sprd/
 echo 'dtb-$(CONFIG_ARCH_SPRD) += ums9230-freeyond-m5a.dtb' >> arch/arm64/boot/dts/sprd/Makefile
 cp $top/m5a_handoff.c arch/arm64/kernel/
