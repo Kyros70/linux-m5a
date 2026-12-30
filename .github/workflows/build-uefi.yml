@@ -1,0 +1,24 @@
+name: Build UEFI Linux M5A
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          S=""
+          [ "$(id -u)" = 0 ] || S="sudo -E"
+          export DEBIAN_FRONTEND=noninteractive
+          $S apt-get update
+          $S apt-get install -y systemd-boot-efi build-essential git curl flex bison bc libssl-dev libelf-dev xxd xz-utils cpio
+      - run: ./build-uefi.sh
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: uefi-linux-${{ github.run_number }}
+          name: UEFI Linux M5A ${{ github.run_number }}
+          body: Copy to the phone and run install.sh as root from Android.
+          files: out/*
+          fail_on_unmatched_files: true
