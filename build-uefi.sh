@@ -26,7 +26,7 @@ export ARCH=arm64
 [ "$(uname -m)" = aarch64 ] || export CROSS_COMPILE=aarch64-linux-gnu-
 cp $top/config/arch-x6525.config .config
 grep -v -E 'CMDLINE|INITRAMFS|BLK_DEV_INITRD' $top/m5a.config >> .config
-printf 'CONFIG_CMDLINE=""\nCONFIG_EFI=y\nCONFIG_EFI_STUB=y\n' >> .config
+printf 'CONFIG_CMDLINE=""\nCONFIG_EFI=y\nCONFIG_FB=y\nCONFIG_FB_EFI=y\nCONFIG_FRAMEBUFFER_CONSOLE=y\nCONFIG_EFI_STUB=y\n' >> .config
 make -s olddefconfig
 for c in EFI_STUB SCSI_UFS_SPRD EXT4_FS TOUCHSCREEN_CHIPONE_ICNL9916; do
 	grep -q "^CONFIG_$c=y" .config || { echo "missing $c"; exit 1; }
