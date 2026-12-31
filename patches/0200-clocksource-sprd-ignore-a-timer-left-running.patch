@@ -1,0 +1,23 @@
+diff --git a/drivers/clocksource/timer-sprd.c b/drivers/clocksource/timer-sprd.c
+index 2c07dd2af..d58b3a969 100644
+--- a/drivers/clocksource/timer-sprd.c
++++ b/drivers/clocksource/timer-sprd.c
+@@ -118,7 +118,8 @@ static irqreturn_t sprd_timer_interrupt(int irq, void *dev_id)
+ 	if (clockevent_state_oneshot(ce))
+ 		sprd_timer_disable(timer_of_base(to));
+ 
+-	ce->event_handler(ce);
++	if (ce->event_handler)
++		ce->event_handler(ce);
+ 	return IRQ_HANDLED;
+ }
+ 
+@@ -150,6 +151,8 @@ static int __init sprd_timer_init(struct device_node *np)
+ 	if (ret)
+ 		return ret;
+ 
++	sprd_timer_disable(timer_of_base(&to));
++	sprd_timer_clear_interrupt(timer_of_base(&to));
+ 	sprd_timer_enable_interrupt(timer_of_base(&to));
+ 	clockevents_config_and_register(&to.clkevt, timer_of_rate(&to),
+ 					1, UINT_MAX);
