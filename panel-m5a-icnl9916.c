@@ -230,15 +230,15 @@ static int icnl9916_panel_unprepare(struct drm_panel *panel)
 }
 
 static const struct drm_display_mode icnl9916_panel_mode = {
-	.clock = 153517,
+	.clock = 153600,
 	.hdisplay = 720,
 	.hsync_start = 720 + 75,
 	.hsync_end = 720 + 75 + 4,
-	.htotal = 720 + 75 + 4 + 160,
+	.htotal = 720 + 75 + 4 + 75,
 	.vdisplay = 1612,
-	.vsync_start = 1612 + 1020,
-	.vsync_end = 1612 + 1020 + 4,
-	.vtotal = 1612 + 1020 + 4 + 32,
+	.vsync_start = 1612 + 300,
+	.vsync_end = 1612 + 300 + 4,
+	.vtotal = 1612 + 300 + 4 + 32,
 	.width_mm = 68,
 	.height_mm = 151,
 	.type = DRM_MODE_TYPE_DRIVER,
