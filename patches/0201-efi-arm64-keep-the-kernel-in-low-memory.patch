@@ -1,0 +1,13 @@
+diff --git a/arch/arm64/include/asm/efi.h b/arch/arm64/include/asm/efi.h
+index e8a978323..21bffbe10 100644
+--- a/arch/arm64/include/asm/efi.h
++++ b/arch/arm64/include/asm/efi.h
+@@ -101,7 +101,7 @@ static inline unsigned long efi_get_kimg_min_align(void)
+ }
+ 
+ #define EFI_ALLOC_ALIGN		SZ_64K
+-#define EFI_ALLOC_LIMIT		((1UL << 48) - 1)
++#define EFI_ALLOC_LIMIT		0xbfffffffUL
+ 
+ extern unsigned long primary_entry_offset(void);
+ 
