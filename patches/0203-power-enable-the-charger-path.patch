@@ -1,0 +1,56 @@
+diff --git a/drivers/power/supply/bq256xx_charger.c b/drivers/power/supply/bq256xx_charger.c
+index 8ecfde24d..1f7541a02 100644
+--- a/drivers/power/supply/bq256xx_charger.c
++++ b/drivers/power/supply/bq256xx_charger.c
+@@ -2,6 +2,7 @@
+ // BQ256XX Battery Charger Driver
+ // Copyright (C) 2020 Texas Instruments Incorporated - http://www.ti.com/
+ 
++#include <linux/delay.h>
+ #include <linux/err.h>
+ #include <linux/i2c.h>
+ #include <linux/init.h>
+@@ -1765,6 +1766,11 @@ static int bq256xx_probe(struct i2c_client *client)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = regmap_update_bits(bq->regmap, BQ256XX_CHARGER_CONTROL_0,
++				 BIT(5), 0);
++	if (ret)
++		return ret;
++
+ 	ret = bq256xx_hw_init(bq);
+ 	if (ret) {
+ 		dev_err(dev, "Cannot initialize the chip.\n");
+@@ -1775,6 +1781,19 @@ static int bq256xx_probe(struct i2c_client *client)
+ 	if (ret)
+ 		return 0;
+ 
++	{
++		unsigned int r0 = 0, r1 = 0, r8 = 0, r9 = 0, ra = 0;
++
++		msleep(500);
++		regmap_read(bq->regmap, 0x00, &r0);
++		regmap_read(bq->regmap, 0x01, &r1);
++		regmap_read(bq->regmap, 0x08, &r8);
++		regmap_read(bq->regmap, 0x09, &r9);
++		regmap_read(bq->regmap, 0x0a, &ra);
++		dev_info(bq->dev, "regs 00=%02x 01=%02x 08=%02x 09=%02x 0a=%02x\n",
++			 r0, r1, r8, r9, ra);
++	}
++
+ 	return ret;
+ }
+ 
+diff --git a/drivers/power/supply/sc27xx_fuel_gauge.c b/drivers/power/supply/sc27xx_fuel_gauge.c
+index 32f800789..9198d1e3f 100644
+--- a/drivers/power/supply/sc27xx_fuel_gauge.c
++++ b/drivers/power/supply/sc27xx_fuel_gauge.c
+@@ -366,6 +366,7 @@ static int sc27xx_fgu_get_capacity(struct sc27xx_fgu_data *data, int *cap)
+ 		if (last0 >= 0 || last1 >= 0)
+ 			data->android_cap10 = last0 >= 0 ? last0 :
+ 					      sc27xx_fgu_trk_to_disp(last1);
++		regmap_update_bits(data->regmap, 0x1b98, BIT(0), 0);
+ 		dev_info(data->dev,
+ 			 "boot capacity %d, area0 %#x, area1 %#x, counter %d, %d mV\n",
+ 			 cap10, area, area1, trk, mv);
