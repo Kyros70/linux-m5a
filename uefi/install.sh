@@ -15,6 +15,8 @@ sync
 umount $E
 mount -t ext4 /dev/block/by-name/linux $R
 tar -xzf modules.tar.gz -C $R/usr
+mkdir -p $R/usr/share/alsa/ucm2
+cp -r ucm/. $R/usr/share/alsa/ucm2/
 sync
 umount $R
 echo DONE

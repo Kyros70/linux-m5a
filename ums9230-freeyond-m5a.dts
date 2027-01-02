@@ -258,7 +258,7 @@
 
 &cpufreq {
 	sprd,soc-version = /bits/ 64 <0x36303654>;
-	status = "disabled";
+	status = "okay";
 };
 
 &sc2730_fgu {

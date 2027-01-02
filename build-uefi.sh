@@ -47,5 +47,6 @@ curl -fsSL -o $top/sdboot.deb $D/$deb
 dpkg-deb --fsys-tarfile $top/sdboot.deb | tar -xO ./usr/lib/systemd/boot/efi/systemd-bootaa64.efi > $top/stage/esp/EFI/BOOT/BOOTAA64.EFI
 test -s $top/stage/esp/EFI/BOOT/BOOTAA64.EFI
 cp $top/uefi/install.sh $top/stage/
+cp -r $top/ucm $top/stage/
 tar -C $top/stage -czf $top/out/m5a-uefi-linux.tar.gz .
 ls -l $top/out
